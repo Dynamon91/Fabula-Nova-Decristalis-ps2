@@ -1,10 +1,10 @@
 ![Fabula Nova Decristalis PS2 project banner](./b08b45c4-24ba-4d36-9a5a-df34422e4188.webp)
 
-# Fabula Nova Decristalis PS2
+# Final Fantasy XIII on PlayStation 2
 
-**Final Fantasy XIII — Unofficial PS2 Demake**
+The goal is to make the full game, **Final Fantasy XIII**, playable from beginning to end on real PlayStation 2 hardware. **Fabula Nova Decristalis PS2** is the repository name only.
 
-A fan development project exploring a native PlayStation 2 adaptation of Final Fantasy XIII.
+The conversion tools and model previews are intermediate milestones. A playable PS2 build is not yet available.
 
 ## Latest release — V27
 
