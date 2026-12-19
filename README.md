@@ -6,11 +6,52 @@ The goal is to make the full game, **Final Fantasy XIII**, playable from beginni
 
 The conversion tools and model previews are intermediate milestones. A playable PS2 build is not yet available.
 
-## Latest tool — [V38](tools/FFXIII_Auto_PS2_Converter_V38.bat) animated GLB preview
+## Project progress
+
+![Verified milestones for desktop previews and real PS2 hardware](progress.svg)
+
+Each segment represents one checklist item. Tasks vary in size, so the count cannot estimate the percentage of the game completed.
+
+**Next hardware target** — Boot a test executable on a real PS2 and record the result.
+
+<details>
+<summary>Milestone checklist and update instructions</summary>
+
+### Desktop preview
+
+<!-- desktop -->
+- [x] Verify mesh and skin data for one test model (V27).
+- [x] Export static poses with checked geometry and UVs (V37).
+- [x] Load the animated preview and check all seven keyframes in Godot (V38).
+- [x] Reduce texture size and material batches while preserving the animation (V39).
+<!-- end desktop -->
+
+### Real PS2 hardware
+
+<!-- hardware -->
+- [ ] Boot a native test executable on a PS2.
+- [ ] Render a textured model and measure memory use on the console.
+- [ ] Demonstrate skeletal animation on the console.
+- [ ] Verify controller input, movement and camera control.
+- [ ] Play through a battle from start to finish.
+- [ ] Load connected areas and verify progression between them.
+- [ ] Verify dialogue, audio and cutscene playback.
+- [ ] Save and reload progress from a memory card.
+- [ ] Complete a full playthrough on hardware.
+
+<!-- end hardware -->
+
+For each completed test, record the evidence under [Verified progress](#verified-progress), check the item and run `python tools/update_progress.py` from the repository root. Commit the README and regenerated SVG together.
+
+</details>
+
+## Latest tool — [V39](tools/FFXIII_Auto_PS2_Converter_V39.bat) compact preview
+
+Drag the V38 PosePreview GLB onto the V39 BAT. It writes a compact GLB and a diagnostics ZIP beside the source file. The 256-pixel texture limit can reduce fine detail.
+
+### Creating the [V38](tools/FFXIII_Auto_PS2_Converter_V38.bat) animated GLB preview
 
 V38 creates a six-second animation from four exported poses. The model moves from rest to each leg pose and the left shoulder pose, returning to rest between movements. The GLB contains the mesh, six candidate texture maps and three morph targets.
-
-### Run the preview exporter
 
 Use Windows with Python 3.8 or newer. Open the linked BAT files on GitHub and select **Download raw file**.
 
@@ -31,17 +72,14 @@ These measurements cover one test model. The animation uses linear vertex interp
 | V37 static exports | Four OBJ meshes, each with 23,027 vertices and 25,527 triangles. UV bindings and six texture maps preserved. |
 | V38 animation | Godot loaded 10 material surfaces and three morph targets. All seven keyframes matched the intended sequence. |
 | V38 transition checks | All 47,043 unique edges stayed between 50% and 150% of their rest length throughout each of the three transitions. |
+| V39 compact preview | Six material batches, down from ten. Base-level RGBA8 texture data fell from 9,764,864 to 1,114,112 bytes. Godot reproduced all seven keyframes. |
+
+Texture figures exclude runtime overhead. PS2 memory use remains unmeasured.
 
 The edge test does not check surface flips or self-intersections. Original bind matrices, skeletal motion and texture appearance remain unverified.
 
-## Next milestones for real PS2 hardware
-
-- Measure geometry, texture and animation memory use after loading. The compressed file size alone cannot establish memory requirements.
-- Test texture resizing and material batching against the existing preview.
-- Verify skeletal animation and native rendering on real hardware. A full playthrough remains the long-term goal.
-
 ## Tool archive
 
-[All converter scripts](tools/) · [V38](tools/FFXIII_Auto_PS2_Converter_V38.bat) · [V37](tools/FFXIII_Auto_PS2_Converter_V37.bat) · [V36](tools/FFXIII_Auto_PS2_Converter_V36.bat) · [V35](tools/FFXIII_Auto_PS2_Converter_V35.bat) · [V34](tools/FFXIII_Auto_PS2_Converter_V34.bat) · [V33](tools/FFXIII_Auto_PS2_Converter_V33.bat) · [V32](tools/FFXIII_Auto_PS2_Converter_V32.bat) · [V31](tools/FFXIII_Auto_PS2_Converter_V31.bat) · [V30](tools/FFXIII_Auto_PS2_Converter_V30.bat) · [V29](tools/FFXIII_Auto_PS2_Converter_V29.bat) · [V28_Fixed3](tools/FFXIII_Auto_PS2_Converter_V28_Fixed3.bat) · [V27](tools/FFXIII_Auto_PS2_Converter_V27.bat) · [V26](tools/FFXIII_Auto_PS2_Converter_V26.bat) · [V25](tools/FFXIII_Auto_PS2_Converter_V25.bat)
+[All converter scripts](tools/) · [V39](tools/FFXIII_Auto_PS2_Converter_V39.bat) · [V38](tools/FFXIII_Auto_PS2_Converter_V38.bat) · [V37](tools/FFXIII_Auto_PS2_Converter_V37.bat) · [V36](tools/FFXIII_Auto_PS2_Converter_V36.bat) · [V35](tools/FFXIII_Auto_PS2_Converter_V35.bat) · [V34](tools/FFXIII_Auto_PS2_Converter_V34.bat) · [V33](tools/FFXIII_Auto_PS2_Converter_V33.bat) · [V32](tools/FFXIII_Auto_PS2_Converter_V32.bat) · [V31](tools/FFXIII_Auto_PS2_Converter_V31.bat) · [V30](tools/FFXIII_Auto_PS2_Converter_V30.bat) · [V29](tools/FFXIII_Auto_PS2_Converter_V29.bat) · [V28_Fixed3](tools/FFXIII_Auto_PS2_Converter_V28_Fixed3.bat) · [V27](tools/FFXIII_Auto_PS2_Converter_V27.bat) · [V26](tools/FFXIII_Auto_PS2_Converter_V26.bat) · [V25](tools/FFXIII_Auto_PS2_Converter_V25.bat)
 
 Original game files are not distributed with the conversion tool. Use your own legally obtained game installation. This project is unofficial and is not affiliated with Square Enix or Sony.
